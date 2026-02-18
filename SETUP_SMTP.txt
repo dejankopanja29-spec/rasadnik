@@ -1,0 +1,34 @@
+﻿# GMAIL SMTP UPUTSTVO
+
+## Kako aktivirati Gmail SMTP slanje emaila:
+
+### Korak 1: Kreiraj App Password na Gmail-u
+1. Idi na: https://myaccount.google.com/security
+2. Ako nemaš 2FA (Two-Factor Authentication), prvo ga aktiviraj
+3. Onda idi na: https://myaccount.google.com/apppasswords
+4. Odaberi app: Mail i device: Windows Computer
+5. Gmail će ti dati 16-karakternu lozinku - KOPIJ JU!
+
+### Korak 2: Koristi lozinku u contact.html
+Zameni ove redove u contact.html sa tvojim podacima:
+
+Old:
+  emailjs.init('YOUR_EMAILJS_ID');
+  emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', {...})
+
+New: Koristi naš server.php umesto toga!
+
+### Korak 3: Koristi PHP (najprostije)
+Ako imaš hosting sa PHP podrškkom (većina ima):
+- Postavi server.php na hosting
+- Zameni 'YOUR_PASSWORD' sa App Password koji si kopirao
+- Testiraj!
+
+## Ili - najjednostavnije - koristi FORMSPREE:
+1. Idi na https://formspree.io/
+2. Registruj se
+3. Kreiraj novi form
+4. Dobij form endpoint (npr: f/xyzabc123)
+5. Zameni contact.html action atribut sa tim endpointom
+
+To je sve! Bez konfiguracije, bez brige!
